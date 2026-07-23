@@ -1,0 +1,10 @@
+AOS.init({duration:850,once:true,offset:80});
+const body=document.body,themeBtn=document.getElementById('themeBtn');
+if(localStorage.getItem('simplepos-theme')==='dark') body.classList.add('dark-mode');
+function syncIcon(){themeBtn.innerHTML=body.classList.contains('dark-mode')?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'}syncIcon();
+themeBtn.addEventListener('click',()=>{body.classList.toggle('dark-mode');localStorage.setItem('simplepos-theme',body.classList.contains('dark-mode')?'dark':'light');syncIcon()});
+const counters=document.querySelectorAll('.counter');let ran=false;const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!ran){ran=true;counters.forEach(el=>{let n=0,t=+el.dataset.target,step=Math.max(1,Math.ceil(t/50));let timer=setInterval(()=>{n=Math.min(t,n+step);el.textContent=n+(t===100||t===99?'%':'');if(n>=t)clearInterval(timer)},30)})}},{threshold:.4});obs.observe(document.querySelector('.stats'));
+document.querySelectorAll('.screen-card').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('screenImage').src=btn.dataset.img;document.getElementById('screenTitle').textContent=btn.dataset.title}));
+document.querySelectorAll('.plan-btn').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('plan').value=btn.dataset.plan}));
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const msg=`Hola, quiero información sobre SimplePOS v13 Enterprise.%0A%0ANombre: ${encodeURIComponent(name.value)}%0ANegocio: ${encodeURIComponent(business.value)}%0ATeléfono: ${encodeURIComponent(phone.value)}%0APlan: ${encodeURIComponent(plan.value)}%0AMensaje: ${encodeURIComponent(message.value)}`;window.open('https://wa.me/595994256555?text='+msg,'_blank')});
+const videoModal=document.getElementById('videoModal'),video=document.getElementById('promoVideo');videoModal.addEventListener('shown.bs.modal',()=>video.play());videoModal.addEventListener('hidden.bs.modal',()=>{video.pause();video.currentTime=0});
